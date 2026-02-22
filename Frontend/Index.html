@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sorting Visualizer</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <h1 class="title">Sorting Algorithm Visualizer</h1>
+
+    <div class="input-panel">
+      <div class="panel-row">
+        <label>Enter array (comma-separated): </label>
+        <input type="text" id="arrayInput" placeholder="Example: 5,3,8,1,4" />
+        <button
+          type="button"
+          class="btn btn-dark btn-outline-light ms-3"
+          style="
+            --bs-btn-padding-y: 0.5rem;
+            --bs-btn-padding-x: 0.75rem;
+            --bs-btn-font-size: 1rem;
+          "
+          onclick="generateRandomArray()"
+        >
+          🎲 Randomize
+        </button>
+      </div>
+
+      <div class="panel-row controls-row">
+        <label>Speed:</label>
+        <input
+          type="range"
+          id="speedSlider"
+          min="1"
+          max="100"
+          value="50"
+          oninput="updateSpeed()"
+        />
+      </div>
+    </div>
+
+    <div class="algorithm-grid">
+      <div class="algo-card" data-algo="bubblesort">
+        <h2>Bubble Sort</h2>
+      </div>
+
+      <div class="algo-card" data-algo="selectionsort">
+        <h2>Selection Sort</h2>
+      </div>
+
+      <div class="algo-card" data-algo="insertionsort">
+        <h2>Insertion Sort</h2>
+      </div>
+
+      <div class="algo-card" data-algo="mergesort">
+        <h2>Merge Sort</h2>
+      </div>
+
+      <div class="algo-card" data-algo="quicksort">
+        <h2>Quick Sort</h2>
+      </div>
+    </div>
+
+    <div class="visualizer">
+      <div id="barsContainer"></div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

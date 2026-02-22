@@ -1,0 +1,200 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: #000;
+    font-family: "Segoe UI", sans-serif;
+    color: white;
+    text-align: center;
+}
+
+.title {
+    margin-top: 20px;
+    font-size: 32px;
+    font-weight: 600;
+}
+
+/* Input panel */
+.input-panel {
+    margin-top: 20px;
+}
+
+.input-panel input {
+    padding: 10px;
+    width: 300px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 1px solid #444;
+    background: #111;
+    color: white;
+}
+
+.panel-row {
+    display: flex;
+    align-items: center;  /* 1. Fixes vertical alignment (centers them) */
+    gap: 15px;            /* 2. Adds space between Input/Button and Label/Slider */
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+/* Important: Remove Bootstrap's default bottom margin on labels to fix alignment */
+.panel-row label {
+    margin-bottom: 0; 
+}
+/* Grid of algorithm cards */
+.algorithm-grid {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 25px;
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Square cards */
+.algo-card {
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 40px 0;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.algo-card:hover {
+    background: #1a1a1a;
+    transform: scale(1.05);
+    border-color: cyan;
+}
+
+.algo-card h2 {
+    margin: 0;
+}
+
+/* Visualization area */
+.visualizer {
+    margin-top: 40px;
+    width: 100%;
+    height: 350px;
+    display: flex;
+    justify-content: center;
+}
+
+#barsContainer {
+    width: 85%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    background: #050505;
+    border-radius: 10px;
+    border: 1px solid #222;
+}
+
+/* Bars */
+.bar {
+    background: cyan;
+    width: 12px;
+    border-radius: 3px;
+    transition: height 0.1s ease;
+    display: flex;
+    gap: 10px;
+    position: relative;
+}
+
+.bar.highlight {
+    background: red;
+}
+.row {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0;
+}
+
+.square-box.compare {
+    background-color: #e74c3c !important; /* Red */
+    transform: scale(1.1);
+    box-shadow: 0 0 10px rgba(231, 76, 60, 0.6);
+    border: 2px solid #c0392b;
+    z-index: 10;
+}
+
+/* 2. Swapping (Purple Jump) */
+.square-box.swapping {
+    background-color: #FFD700 !important; /* Purple */
+    transform: translateY(-20px) scale(1.2); /* Jumps up high */
+    box-shadow: 0 15px 25px #8B8000;
+    border: 2px solid #E4D00A;
+    z-index: 20;
+}
+
+/* 3. Sorted (Green Success) */
+.square-box.sorted {
+    background-color: #2ecc71 !important; /* Green */
+    border-color: #27ae60;
+    transform: scale(1.0);
+    box-shadow: none;
+    transition: background-color 0.3s ease;
+}
+
+/* Base style refresher (ensure this matches what you have) */
+.square-box {
+    width: 45px;
+    height: 45px;
+    background: #339af0; /* Default Blue */
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 4px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    border: 2px solid transparent; /* Prevents layout shift when border adds */
+}
+
+.square-box.highlight{
+    background-color: red !important;
+  transform: scale(1.1);
+}
+.square-box.move {
+  transform: translateY(-10px); /* example for upward movement */
+}
+
+/* Active Range: The part of the array currently being merged */
+.square-box.range-active {
+    background-color: #339af0; /* Standard blue */
+    border: 2px solid white;
+    transform: scale(1.0);
+}
+
+/* Dimmed: The parts of the array we aren't touching right now */
+.square-box.dimmed {
+    opacity: 0.3;
+    transform: scale(0.9);
+}
+
+/* Overwrite: The number currently falling into its sorted place */
+.square-box.overwrite {
+    background-color: #40c057 !important; /* Green */
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #40c057;
+}
+
+/* Compare: Still Red */
+.square-box.compare {
+    background-color: #e74c3c !important; /* Red */
+}
+.arrow {
+  position: absolute;
+  top: -25px;
+  font-size: 20px;
+  color: yellow;
+  animation: float 0.6s ease infinite alternate;
+}
+@keyframes float {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-5px); }
+}
